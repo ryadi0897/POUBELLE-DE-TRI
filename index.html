@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualiseur d'Assemblage 3D</title>
+    
+    <!-- Importation du script Google Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #e0e0e0; /* Fond gris clair pour faire ressortir le blanc */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            width: 90%;
+            height: 85vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background: #ffffff;
+            border-bottom: 1px solid #eee;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        /* Style du visualiseur 3D */
+        model-viewer {
+            flex: 1;
+            width: 100%;
+            background-color: #ffffff;
+            --poster-color: transparent;
+        }
+
+        .footer-info {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <header>
+            <h1>Assemblage : Poubelle Automatique</h1>
+        </header>
+        
+        <!-- 
+            src : nom de votre fichier (doit être dans le même dossier)
+            shadow-intensity : augmente la profondeur entre les pièces
+            exposure : règle la luminosité
+            camera-controls : permet de tourner/zoomer avec la souris
+        -->
+        <model-viewer 
+            src="poubelle_tri.glb" 
+            ar 
+            camera-controls 
+            auto-rotate 
+            shadow-intensity="2" 
+            shadow-softness="1"
+            exposure="1" 
+            environment-image="neutral"
+            alt="Assemblage 3D de la poubelle">
+        </model-viewer>
+
+        <footer class="footer-info">
+            Utilisez la souris pour pivoter et la molette pour zoomer sur l'assemblage.
+        </footer>
+    </div>
+
+</body>
+</html>
